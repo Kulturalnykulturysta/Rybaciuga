@@ -22,7 +22,7 @@
   width: 480px;
   display: flex;
   flex-direction: column;
-  background: #f7f3eb;
+  background: var(--shop-page);
   box-shadow: -18px 0 45px #0002;
   visibility: hidden;
   transform: translateX(100%);
@@ -112,7 +112,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 20px 24px;
-  background: white;
+  background: var(--shop-surface);
 }
 
 .drawer-head h1 {
@@ -120,16 +120,16 @@
   font-size: 27px;
 }
 
-.drawer-head span, .cart-item p, .gift-box small, .cart-summary p {
-  color: #716d68;
+.drawer-head [data-cart-heading-count], .cart-item p, .gift-box small, .cart-summary p {
+  color: var(--shop-muted);
   font-size: 12px;
 }
 
 .close-drawer {
   padding: 5px 12px;
-  border: 1px solid #e8e0d7;
+  border: 1px solid var(--shop-line);
   border-radius: 8px;
-  background: white;
+  background: var(--shop-surface);
   font-size: 26px;
 }
 
@@ -171,7 +171,7 @@
 }
 
 .in-stock {
-  color: #44745a;
+  color: var(--shop-success);
   font-size: 12px;
 }
 
@@ -188,9 +188,9 @@
 .qty button, .trash {
   width: 35px;
   height: 35px;
-  border: 1px solid #e8e0d7;
+  border: 1px solid var(--shop-line);
   border-radius: 8px;
-  background: white;
+  background: var(--shop-surface);
 }
 
 .qty button:disabled,
@@ -203,7 +203,7 @@
   margin-top: 16px;
   padding: 19px;
   border-radius: 16px;
-  background: #fceeee;
+  background: var(--shop-tint);
 }
 
 .gift-box h3 {
@@ -213,19 +213,19 @@
 .progress {
   height: 6px;
   border-radius: 6px;
-  background: #ead4d2;
+  background: var(--shop-progress);
 }
 
 .progress i {
   display: block;
   width: 40%;
   height: 100%;
-  background: #d32f32;
+  background: var(--shop-action);
 }
 
 .cart-summary {
   padding: 20px 24px;
-  background: white;
+  background: var(--shop-surface);
 }
 
 .summary-row {
@@ -234,7 +234,7 @@
 
 .summary-total {
   padding-top: 15px;
-  border-top: 1px solid #e8e0d7;
+  border-top: 1px solid var(--shop-line);
   font-size: 24px;
   font-weight: bold;
 }
@@ -247,7 +247,7 @@
 
 .cart-empty {
   padding: 70px 24px;
-  color: #716d68;
+  color: var(--shop-muted);
   text-align: center;
 }
 
@@ -259,7 +259,7 @@
 
 .cart-empty h2 {
   margin: 0 0 8px;
-  color: #222;
+  color: var(--shop-text);
 }
 
 .cart-empty p {
@@ -280,8 +280,8 @@
   padding: 0 5px;
   border: 2px solid white;
   border-radius: 10px;
-  background: #d32f32;
-  color: white;
+  background: var(--shop-action);
+  color: var(--shop-action-text);
   font-size: 10px;
   line-height: 16px;
   text-align: center;

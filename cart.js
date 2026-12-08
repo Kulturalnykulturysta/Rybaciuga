@@ -6,17 +6,17 @@ const cartMarkup = `
   <div class="scrim" data-cart-close aria-hidden="true"></div>
   <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
     <div class="drawer-head">
-      <h1 id="cart-title">Кошик <span data-cart-heading-count aria-live="polite">0 товарів</span></h1>
+      <h1 id="cart-title">Кошик <span class="demo-badge">Демо</span> <span data-cart-heading-count aria-live="polite">0 товарів</span></h1>
       <button class="close-drawer" type="button" data-cart-close aria-label="Закрити кошик">×</button>
     </div>
     <div class="drawer-content" data-cart-items></div>
     <div class="cart-summary">
       <div class="summary-row"><span data-cart-summary-count>Товари · 0 шт.</span><span data-cart-subtotal>0 грн</span></div>
       <div class="summary-row summary-total"><span>Разом</span><span data-cart-total>0 грн</span></div>
-      <p>За тарифами Нової пошти.<br>Оплата доставки при отриманні.</p>
+      <p>Доставка й оплата в демо-режимі.</p>
       <div class="summary-actions">
         <button class="btn btn-outline" type="button" data-cart-close>Продовжити покупки</button>
-        <button class="btn" type="button" data-checkout>Оформити замовлення</button>
+        <button class="btn" type="button" data-checkout>Оформити демо-замовлення</button>
       </div>
     </div>
   </aside>
@@ -223,6 +223,7 @@ function renderCart() {
   cartTotal.textContent = formatPrice(total);
   checkoutButton.disabled = cartItems.length === 0;
   renderCartBadges(quantity);
+  document.dispatchEvent(new Event('cart:updated'));
 }
 
 function commitCart(mutator) {
@@ -406,7 +407,11 @@ document.addEventListener('click', (event) => {
   }
 
   if (event.target.closest('[data-checkout]') && cartItems.length > 0) {
-    window.location.href = 'login.html';
+    if (cartPage.classList.contains('checkout-page')) {
+      closeCart();
+    } else {
+      window.location.href = 'checkout.html';
+    }
   }
 });
 

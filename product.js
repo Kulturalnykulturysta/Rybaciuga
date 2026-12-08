@@ -64,70 +64,18 @@ variantButtons.forEach((button) => {
   });
 });
 
-const photoButtons = document.querySelectorAll('.thumbs button');
-const photoModal = document.querySelector('.photo-modal');
-const modalImage = photoModal.querySelector('img');
-const modalCaption = photoModal.querySelector('#photo-modal-title');
-const modalClose = photoModal.querySelector('.photo-modal-close');
-const modalBackdrop = photoModal.querySelector('.photo-modal-backdrop');
-let activePhotoButton = null;
-let photoInertedElements = [];
+const mainPhoto = document.querySelector('.gallery-main img');
+const photoButtons = document.querySelectorAll('.thumbs button[data-photo]');
 
-function setPhotoBackgroundInert(isInert) {
-  if (isInert) {
-    photoInertedElements = Array.from(document.body.children).filter((element) => (
-      element !== photoModal && element.tagName !== 'SCRIPT' && !element.inert
-    ));
-    photoInertedElements.forEach((element) => { element.inert = true; });
-    return;
-  }
+photoButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    mainPhoto.src = button.dataset.photo;
+    mainPhoto.alt = button.getAttribute('aria-label');
 
-  photoInertedElements.forEach((element) => { element.inert = false; });
-  photoInertedElements = [];
-}
-
-function openPhoto(event) {
-  const button = event.currentTarget;
-  activePhotoButton = button;
-
-  photoButtons.forEach((item) => {
-    const isCurrent = item === button;
-    item.classList.toggle('is-selected', isCurrent);
-    item.setAttribute('aria-pressed', String(isCurrent));
+    photoButtons.forEach((item) => {
+      const isSelected = item === button;
+      item.classList.toggle('is-selected', isSelected);
+      item.setAttribute('aria-pressed', String(isSelected));
+    });
   });
-
-  modalImage.src = button.dataset.photo;
-  modalImage.alt = button.getAttribute('aria-label');
-  modalCaption.textContent = button.getAttribute('aria-label');
-  photoModal.hidden = false;
-  document.body.classList.add('product-photo-open');
-  setPhotoBackgroundInert(true);
-  modalClose.focus({ preventScroll: true });
-}
-
-function closePhoto() {
-  if (photoModal.hidden) {
-    return;
-  }
-
-  photoModal.hidden = true;
-  document.body.classList.remove('product-photo-open');
-  setPhotoBackgroundInert(false);
-  activePhotoButton?.focus();
-}
-
-photoButtons.forEach((button) => button.addEventListener('click', openPhoto));
-modalClose.addEventListener('click', closePhoto);
-modalBackdrop.addEventListener('click', closePhoto);
-
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Tab' && !photoModal.hidden) {
-    event.preventDefault();
-    modalClose.focus();
-  }
-
-  if (event.key === 'Escape' && !photoModal.hidden) {
-    event.preventDefault();
-    closePhoto();
-  }
 });

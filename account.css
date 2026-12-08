@@ -20,8 +20,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #fbe8e5;
-  color: #d32f32;
+  background: var(--shop-profile-tint);
+  color: var(--shop-accent);
 }
 
 .avatar {
@@ -36,7 +36,7 @@
 }
 
 .profile p, .account-note {
-  color: #716d68;
+  color: var(--shop-muted);
   font-size: 13px;
 }
 
@@ -47,12 +47,12 @@
 
 .profile-menu .active {
   border-radius: 9px;
-  background: #d32f32;
-  color: white;
+  background: var(--shop-action);
+  color: var(--shop-action-text);
 }
 
 .profile-menu .exit {
-  color: #d32f32;
+  color: var(--shop-accent);
 }
 
 .orders-panel {
@@ -64,7 +64,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 26px 34px;
-  border-bottom: 1px solid #e8e0d7;
+  border-bottom: 1px solid var(--shop-line);
 }
 
 .panel-head h2 {
@@ -72,7 +72,7 @@
 }
 
 .tag {
-  color: #9a5b55;
+  color: var(--shop-account-muted);
   font-size: 12px;
 }
 
@@ -92,7 +92,7 @@
 .empty-orders p {
   max-width: 380px;
   margin: 0 auto 20px;
-  color: #716d68;
+  color: var(--shop-muted);
   line-height: 1.5;
 }
 
@@ -113,7 +113,7 @@
 }
 
 .about-card .sub, .small-note {
-  color: #716d68;
+  color: var(--shop-muted);
   font-size: 13px;
 }
 
@@ -125,7 +125,7 @@
 }
 
 .contact-glyph {
-  color: #d32f32;
+  color: var(--shop-accent);
   font-size: 20px;
 }
 
@@ -134,13 +134,13 @@
 }
 
 .contact-row a {
-  color: #d32f32;
+  color: var(--shop-accent);
 }
 
 .hours {
   padding: 15px;
   border-radius: 9px;
-  background: #fbf8f4;
+  background: var(--shop-quiet);
   font-size: 13px;
 }
 
@@ -152,7 +152,7 @@
 }
 
 .company-list dt {
-  color: #716d68;
+  color: var(--shop-muted);
 }
 
 .company-list dd {

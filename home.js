@@ -4,6 +4,7 @@ if (categoryMenu) {
   const categoryTabs = Array.from(categoryMenu.querySelectorAll('[data-category-tab]'));
   const categoryPanels = Array.from(categoryMenu.querySelectorAll('[data-category-panel]'));
   const hoverInput = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let restoringTabFocus = false;
   let activeCategory = categoryTabs.find((tab) => tab.getAttribute('aria-selected') === 'true')?.dataset.categoryTab
     || categoryTabs[0]?.dataset.categoryTab;
 
@@ -46,7 +47,7 @@ if (categoryMenu) {
     });
 
     tab.addEventListener('focus', () => {
-      openCategory(tab.dataset.categoryTab);
+      if (!restoringTabFocus) openCategory(tab.dataset.categoryTab);
     });
 
     tab.addEventListener('click', () => {
@@ -77,11 +78,6 @@ if (categoryMenu) {
         openCategory(categoryTabs[nextIndex].dataset.categoryTab, true);
       }
 
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        closeCategory();
-        tab.focus();
-      }
     });
   });
 
@@ -105,10 +101,13 @@ if (categoryMenu) {
     }
   });
 
-  document.addEventListener('keydown', (event) => {
+  categoryMenu.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && categoryMenu.classList.contains('is-open')) {
+      event.preventDefault();
+      restoringTabFocus = true;
+      categoryTabs.find((tab) => tab.dataset.categoryTab === activeCategory)?.focus({ preventScroll: true });
+      restoringTabFocus = false;
       closeCategory();
-      categoryTabs.find((tab) => tab.dataset.categoryTab === activeCategory)?.focus();
     }
   });
 

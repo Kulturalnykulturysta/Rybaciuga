@@ -17,7 +17,7 @@
 }
 
 .story-hero p, .story-split p, .benefits p, .story-cta p {
-  color: #716d68;
+  color: var(--shop-muted);
   line-height: 1.6;
 }
 

@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Каталог виробів — Риболов</title>
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="catalog.css">
     <link rel="stylesheet" href="cart.css">
@@ -11,7 +12,7 @@
   <body class="catalog-page">
     <header class="site-header">
       <div class="container header-inner">
-        <a href="index.html" class="brand" aria-label="Рибацюга — головна"><span class="brand-mark"><img src="assets/logo-120.png" width="120" height="120" alt=""></span><span><strong>Рибацюга</strong><small>Каталог виробів для рибалок</small></span></a>
+        <a href="index.html" class="brand" aria-label="Рибацюга — головна"><span class="brand-mark"><img src="assets/logo-120.png" width="120" height="120" alt=""></span><span><strong>Рибацюга <span class="demo-badge">Демо</span></strong><small>Каталог виробів для рибалок</small></span></a>
         <form class="header-search" action="catalog.html">
           <input name="q" type="search" placeholder="Пошук товару..." aria-label="Пошук товару">
           <button class="search-button" type="submit">Пошук</button>
@@ -37,28 +38,28 @@
           <button class="btn btn-outline" type="reset">Скинути</button>
         </form>
         <div class="product-grid" aria-live="polite">
-          <article class="product-card surface" data-product-card data-name="Котушка Select Ritmix 2500S" data-category="Котушки Безінерційні" data-price="1080">
+          <article class="product-card surface" data-product-card data-name="Котушка Select Ritmix 2500S" data-category="Котушки|Безінерційні" data-price="1080">
             <a class="product-card-image" href="product-reel.html"><img src="assets/select-ritmix-2500s-front.webp" width="1024" height="768" decoding="async" alt="Котушка Select Ritmix 2500S"></a>
             <span class="product-card-category">Котушки</span>
             <h3><a href="product-reel.html">Котушка Select Ritmix 2500S</a></h3>
             <p>6+1 підшипників · передній фрикціон · універсальна спінінгова модель</p>
             <div class="card-bottom"><strong>1 080 грн</strong><a href="cart.html" class="btn" data-add-to-cart data-product-id="select-ritmix" data-sku="2102250005" data-name="Котушка Select Ritmix" data-variant="2500S" data-price-value="1080" data-image="assets/select-ritmix-2500s-front.webp">Додати</a></div>
           </article>
-          <article class="product-card surface" data-product-card data-name="Кастингове вудилище Favorite Totem 130 Series" data-category="Вудилища Кастингові Спінінгова ловля" data-price="5360">
+          <article class="product-card surface" data-product-card data-name="Кастингове вудилище Favorite Totem 130 Series" data-category="Вудилища|Кастингові|Спінінгова ловля" data-price="5360">
             <a class="product-card-image" href="product.html"><img src="assets/rod.png" width="367" height="289" decoding="async" alt="Кастингове вудилище Favorite Totem 130 Series"></a>
             <span class="product-card-category">Вудилища</span>
             <h3><a href="product.html">Favorite Totem 130 Series</a></h3>
             <p>1,98 м · тест 20–80 г · швидкий стрій · карбоновий бланк</p>
             <div class="card-bottom"><strong>5 360 грн</strong><a href="cart.html" class="btn" data-add-to-cart data-product-id="favorite-totem-130" data-sku="1501004002" data-name="Кастингове вудилище Favorite Totem 130 Series" data-variant="1,98 м · 20–80 г" data-price-value="5360" data-image="assets/rod.png">Додати</a></div>
           </article>
-          <article class="product-card surface" data-product-card data-name="Воблер Hengjia HS009" data-category="Приманки Воблери Спінінгова ловля" data-price="130">
+          <article class="product-card surface" data-product-card data-name="Воблер Hengjia HS009" data-category="Приманки|Воблери|Спінінгова ловля" data-price="130">
             <a class="product-card-image" href="product-lure.html"><img src="assets/hengjia-hs009.png" width="1774" height="887" decoding="async" alt="Воблер Hengjia HS009"></a>
             <span class="product-card-category">Воблери</span>
             <h3><a href="product-lure.html">Воблер Hengjia HS009</a></h3>
             <p>12,5 см · 20 г · багатосекційний тонучий swimbait для щуки</p>
             <div class="card-bottom"><strong>130 грн</strong><a href="cart.html" class="btn" data-add-to-cart data-product-id="hengjia-hs009" data-sku="4102009609" data-name="Воблер Hengjia HS009" data-variant="12,5 см · 20 г · колір 02" data-price-value="130" data-image="assets/hengjia-hs009.png">Додати</a></div>
           </article>
-          <article class="product-card surface" data-product-card data-name="Підсак Favorite BLN160 човновий" data-category="Аксесуари Підсаки" data-price="1420">
+          <article class="product-card surface" data-product-card data-name="Підсак Favorite BLN160 човновий" data-category="Аксесуари|Підсаки" data-price="1420">
             <a class="product-card-image" href="product-net.html"><img src="assets/favorite-bln160-net.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Підсак Favorite BLN160"></a>
             <span class="product-card-category">Підсаки</span>
             <h3><a href="product-net.html">Підсак Favorite BLN160</a></h3>
@@ -66,6 +67,11 @@
             <div class="card-bottom"><strong>1 420 грн</strong><a href="cart.html" class="btn" data-add-to-cart data-product-id="favorite-bln160" data-sku="9020100008" data-name="Підсак Favorite BLN160 човновий" data-variant="80×70 см · 240 см" data-price-value="1420" data-image="assets/favorite-bln160-net.png">Додати</a></div>
           </article>
           <p class="catalog-empty" hidden data-catalog-empty>За обраними фільтрами товарів не знайдено.</p>
+          <div class="catalog-empty" hidden data-catalog-future>
+            <strong>Майбутній асортимент</strong>
+            <p>Товари цієї категорії з’являться після оновлення асортименту.</p>
+            <a class="btn btn-outline" href="catalog.html">Переглянути наявні товари</a>
+          </div>
         </div>
       </div>
     </main>

@@ -4,6 +4,7 @@ const priceSelect = filterForm.querySelector('select[name="price"]');
 const categorySelect = filterForm.querySelector('select[name="category"]');
 const productCards = Array.from(document.querySelectorAll('[data-product-card]'));
 const emptyState = document.querySelector('[data-catalog-empty]');
+const futureState = document.querySelector('[data-catalog-future]');
 const urlFilters = new URLSearchParams(window.location.search);
 
 function normalizeText(value) {
@@ -49,10 +50,13 @@ function filterProducts() {
   const category = normalizeText(categorySelect.value);
   const priceRange = priceSelect.value;
   let visibleCount = 0;
+  let hasCategoryProducts = category === 'all';
 
   productCards.forEach((card) => {
     const matchesQuery = !query || normalizeText(card.dataset.name).includes(query);
-    const matchesCategory = category === 'all' || normalizeText(card.dataset.category).includes(category);
+    const categories = card.dataset.category.split('|').map(normalizeText);
+    const matchesCategory = category === 'all' || categories.includes(category);
+    if (matchesCategory) hasCategoryProducts = true;
     const price = Number(card.dataset.price);
     const shouldShow = matchesQuery && matchesCategory && matchesPrice(price, priceRange);
 
@@ -60,7 +64,8 @@ function filterProducts() {
     if (shouldShow) visibleCount += 1;
   });
 
-  emptyState.hidden = visibleCount > 0;
+  emptyState.hidden = visibleCount > 0 || !hasCategoryProducts;
+  futureState.hidden = hasCategoryProducts;
 }
 
 applyInitialFilters();

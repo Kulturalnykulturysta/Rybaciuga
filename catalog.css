@@ -4,7 +4,7 @@
 }
 
 .catalog-main .page-title {
-  color: #d32f32;
+  color: var(--shop-accent);
   font-size: 31px;
 }
 
@@ -18,7 +18,7 @@
 
 .filter-help {
   margin: 6px 0 10px;
-  color: #716d68;
+  color: var(--shop-muted);
   font-size: 12px;
 }
 
@@ -31,9 +31,9 @@
 .filter-row input, .filter-row select {
   height: 44px;
   padding: 0 16px;
-  border: 1px solid #d32f32;
+  border: 1px solid var(--shop-accent);
   border-radius: 23px;
-  background: white;
+  background: var(--shop-surface);
 }
 
 .filter-row input {
@@ -73,10 +73,10 @@
   justify-content: space-between;
   gap: 12px;
   padding: 0 16px;
-  border: 1px solid #d32f32;
+  border: 1px solid var(--shop-accent);
   border-radius: 23px;
-  background: white;
-  color: #222;
+  background: var(--shop-surface);
+  color: var(--shop-text);
   font-size: 13px;
   text-align: left;
   transition: border-radius 220ms ease, box-shadow 220ms ease, background 220ms ease;
@@ -85,7 +85,7 @@
 .custom-select-trigger:hover,
 .custom-select-trigger:focus-visible,
 .custom-select.is-open .custom-select-trigger {
-  background: #fffafa;
+  background: var(--shop-hover-tint);
   box-shadow: 0 5px 18px #d32f321a;
   outline: none;
 }
@@ -94,8 +94,8 @@
   width: 8px;
   height: 8px;
   flex: 0 0 8px;
-  border-right: 2px solid #d32f32;
-  border-bottom: 2px solid #d32f32;
+  border-right: 2px solid var(--shop-accent);
+  border-bottom: 2px solid var(--shop-accent);
   transform: translateY(-2px) rotate(45deg);
   transition: transform 260ms cubic-bezier(.22, 1, .36, 1);
 }
@@ -110,9 +110,9 @@
   left: 0;
   width: 100%;
   padding: 6px;
-  border: 1px solid #ead8d6;
+  border: 1px solid var(--shop-popover-line);
   border-radius: 15px;
-  background: white;
+  background: var(--shop-surface);
   box-shadow: 0 16px 36px #3f171724;
   visibility: hidden;
   opacity: 0;
@@ -136,7 +136,7 @@
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: #222;
+  color: var(--shop-text);
   font-size: 12px;
   text-align: left;
   transition: background 160ms ease, color 160ms ease, padding-left 160ms ease;
@@ -144,15 +144,15 @@
 
 .custom-select-option:hover,
 .custom-select-option:focus-visible {
-  background: #fceeee;
-  color: #b92327;
+  background: var(--shop-tint);
+  color: var(--shop-option-hover);
   padding-left: 16px;
   outline: none;
 }
 
 .custom-select-option[aria-selected="true"] {
-  background: #d32f32;
-  color: white;
+  background: var(--shop-action);
+  color: var(--shop-action-text);
   font-weight: bold;
 }
 
@@ -184,8 +184,12 @@
   transition: border-color 180ms ease, box-shadow 220ms ease, transform 220ms ease;
 }
 
+.product-card[hidden] {
+  display: none;
+}
+
 .product-card:hover {
-  border-color: #d32f32;
+  border-color: var(--shop-accent);
   box-shadow: 0 14px 32px #3f171717;
   transform: translateY(-3px);
 }
@@ -194,7 +198,7 @@
   display: block;
   overflow: hidden;
   border-radius: 10px;
-  background: #faf8f3;
+  background: var(--shop-media);
 }
 
 .product-card img {
@@ -211,7 +215,7 @@
 
 .product-card-category {
   margin-top: 12px;
-  color: #d32f32;
+  color: var(--shop-accent);
   font-size: 10px;
   font-weight: bold;
   letter-spacing: .05em;
@@ -225,7 +229,7 @@
 
 .product-card p {
   margin: 0 0 12px;
-  color: #716d68;
+  color: var(--shop-muted);
   font-size: 11px;
   line-height: 1.4;
 }
@@ -251,9 +255,9 @@
   grid-column: 1 / -1;
   margin: 0;
   padding: 55px 24px;
-  border: 1px dashed #d8cec4;
+  border: 1px dashed var(--shop-empty-line);
   border-radius: 16px;
-  color: #716d68;
+  color: var(--shop-muted);
   text-align: center;
 }
 
@@ -263,14 +267,16 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (orientation: portrait) and (max-width: 1280px) {
   .filter-row {
     flex-wrap: wrap;
   }
 
   .filter-row input,
+  .filter-row select:not(.is-enhanced),
   .custom-select {
     width: calc(50% - 6px);
+    min-width: 0;
     flex: 1 1 calc(50% - 6px);
   }
 
@@ -290,6 +296,7 @@
   }
 
   .filter-row input,
+  .filter-row select:not(.is-enhanced),
   .custom-select,
   .filter-row .btn {
     width: 100%;

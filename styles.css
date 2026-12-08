@@ -1,3 +1,90 @@
+:root {
+  color-scheme: light;
+  --shop-page: #f7f3eb;
+  --shop-surface: #fff;
+  --shop-text: #222;
+  --shop-strong-text: #111;
+  --shop-nav-text: #332f2b;
+  --shop-heading-text: #24211f;
+  --shop-muted: #716d68;
+  --shop-subtle: #89827c;
+  --shop-line: #e8e0d7;
+  --shop-menu-line: #ded5ca;
+  --shop-soft-line: #eee7df;
+  --shop-table-line: #eee;
+  --shop-dash: #c7bbb0;
+  --shop-input-line: #d5cbc0;
+  --shop-empty-line: #d8cec4;
+  --shop-popover-line: #ead8d6;
+  --shop-accent: #d32f32;
+  --shop-action: #d32f32;
+  --shop-action-text: #fff;
+  --shop-accent-hover: #b82428;
+  --shop-option-hover: #b92327;
+  --shop-link: #b82023;
+  --shop-input: #faf8f3;
+  --shop-login-input: #faf8f4;
+  --shop-quiet: #fbf8f4;
+  --shop-tint: #fceeee;
+  --shop-profile-tint: #fbe8e5;
+  --shop-menu-tint: #fff8f6;
+  --shop-hover-tint: #fffafa;
+  --shop-success: #44745a;
+  --shop-account-muted: #9a5b55;
+  --shop-progress: #ead4d2;
+  --shop-footer: #1e1e1e;
+  --shop-footer-text: #fff;
+  --shop-footer-muted: #aaa;
+  --shop-media: #faf8f3;
+  --shop-media-start: #f5eee5;
+  --shop-media-end: #fff;
+  --shop-media-label: rgba(255, 255, 255, 0.92);
+  --shop-media-label-text: #8d2528;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --shop-page: #1d1b1a;
+  --shop-surface: #292624;
+  --shop-text: #f6eee5;
+  --shop-strong-text: #f6eee5;
+  --shop-nav-text: #f6eee5;
+  --shop-heading-text: #f6eee5;
+  --shop-muted: #c7b9ae;
+  --shop-subtle: #bbada0;
+  --shop-line: #544740;
+  --shop-menu-line: #544740;
+  --shop-soft-line: #4d413a;
+  --shop-table-line: #4d413a;
+  --shop-dash: #826e62;
+  --shop-input-line: #827266;
+  --shop-empty-line: #65564c;
+  --shop-popover-line: #65564c;
+  --shop-accent: #ff8683;
+  --shop-action: #c23136;
+  --shop-accent-hover: #ffa19a;
+  --shop-option-hover: #ffa19a;
+  --shop-link: #ff9c96;
+  --shop-input: #231f1e;
+  --shop-login-input: #231f1e;
+  --shop-quiet: #231f1e;
+  --shop-tint: #402a29;
+  --shop-profile-tint: #402a29;
+  --shop-menu-tint: #3c2a28;
+  --shop-hover-tint: #382a28;
+  --shop-success: #9bd1aa;
+  --shop-account-muted: #e2a39b;
+  --shop-progress: #543638;
+  --shop-footer: #171514;
+  --shop-footer-text: #f6eee5;
+  --shop-footer-muted: #bbada0;
+  --shop-media: #dcd3c9;
+  --shop-media-start: #c9beb3;
+  --shop-media-end: #e6ddd3;
+  --shop-media-label: #292624;
+  --shop-media-label-text: #ffaaa3;
+}
+
 /* 1. Загальні стилі для всіх сторінок */
 * {
   box-sizing: border-box;
@@ -5,8 +92,8 @@
 
 body {
   margin: 0;
-  background: #f7f3eb;
-  color: #222;
+  background: var(--shop-page);
+  color: var(--shop-text);
   font-family: Arial, sans-serif;
   font-size: 15px;
 }
@@ -35,26 +122,26 @@ button {
 }
 
 .surface {
-  background: white;
-  border: 1px solid #e8e0d7;
+  background: var(--shop-surface);
+  border: 1px solid var(--shop-line);
   border-radius: 16px;
 }
 
 .btn {
   display: inline-block;
   padding: 13px 20px;
-  border: 1px solid #d32f32;
+  border: 1px solid var(--shop-accent);
   border-radius: 10px;
-  background: #d32f32;
-  color: white;
+  background: var(--shop-action);
+  color: var(--shop-action-text);
   font-weight: bold;
   font-size: 13px;
   text-align: center;
 }
 
 .btn-outline {
-  background: white;
-  color: #d32f32;
+  background: var(--shop-surface);
+  color: var(--shop-accent);
 }
 
 .page-title {
@@ -63,24 +150,24 @@ button {
 }
 
 .page-intro, .lead {
-  color: #716d68;
+  color: var(--shop-muted);
   line-height: 1.6;
 }
 
 .breadcrumb {
   margin: 40px 0 22px;
-  color: #89827c;
+  color: var(--shop-subtle);
   font-size: 13px;
 }
 
 .breadcrumb span, .eyebrow {
-  color: #d32f32;
+  color: var(--shop-accent);
 }
 
 /* 2. Верхнє меню — однакове на всіх сторінках */
 .site-header {
-  background: white;
-  border-bottom: 1px solid #d32f32;
+  background: var(--shop-surface);
+  border-bottom: 1px solid var(--shop-accent);
 }
 
 .header-inner {
@@ -125,9 +212,22 @@ button {
   font-size: 19px;
 }
 
+.demo-badge {
+  display: inline-block;
+  padding: 3px 6px;
+  border: 1px solid var(--shop-line);
+  border-radius: 6px;
+  background: var(--shop-tint);
+  color: var(--shop-accent-hover);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  vertical-align: middle;
+}
+
 .brand small {
   margin-top: 3px;
-  color: #716d68;
+  color: var(--shop-muted);
   font-size: 10px;
 }
 
@@ -137,9 +237,9 @@ button {
   width: 36%;
   height: 44px;
   padding: 4px;
-  border: 1px solid #d32f32;
+  border: 1px solid var(--shop-accent);
   border-radius: 24px;
-  background: #faf8f3;
+  background: var(--shop-input);
 }
 
 .header-search input {
@@ -156,8 +256,8 @@ button {
   padding: 9px 16px;
   border: 0;
   border-radius: 20px;
-  background: #d32f32;
-  color: white;
+  background: var(--shop-action);
+  color: var(--shop-action-text);
   font-size: 11px;
   font-weight: bold;
 }
@@ -172,7 +272,7 @@ button {
 
 .nav-pill, .nav-icon {
   padding: 11px 15px;
-  border: 1px solid #d32f32;
+  border: 1px solid var(--shop-accent);
   border-radius: 20px;
 }
 
@@ -181,7 +281,7 @@ button {
   align-items: center;
   gap: 8px;
   border-radius: 14px;
-  color: #111;
+  color: var(--shop-strong-text);
   font-weight: bold;
 }
 
@@ -191,11 +291,45 @@ button {
   height: 20px;
 }
 
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--shop-line);
+  border-radius: 14px;
+  background: var(--shop-input);
+  color: var(--shop-text);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.theme-toggle:hover {
+  border-color: var(--shop-accent);
+  color: var(--shop-accent);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--shop-accent);
+  outline-offset: 3px;
+}
+
+[data-theme="dark"] .nav-icon img {
+  filter: invert(1);
+}
+
+[data-theme="dark"] :is(button, input, select):focus-visible {
+  outline: 2px solid var(--shop-accent);
+  outline-offset: 2px;
+}
+
 /* 3. Нижнє меню */
 .site-footer {
-  background: #1e1e1e;
-  color: white;
-  border-top: 2px solid #d32f32;
+  background: var(--shop-footer);
+  color: var(--shop-footer-text);
+  border-top: 2px solid var(--shop-accent);
 }
 
 .footer-inner {
@@ -211,7 +345,7 @@ button {
 
 .footer-inner small {
   margin-top: 5px;
-  color: #aaa;
+  color: var(--shop-footer-muted);
   font-size: 11px;
 }
 
@@ -221,7 +355,7 @@ button {
   font-size: 12px;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1024px), (orientation: portrait) and (max-width: 1280px) {
   .header-inner {
     height: auto;
     min-height: 94px;
@@ -236,6 +370,28 @@ button {
 
   .top-nav {
     margin-left: auto;
+  }
+}
+
+@media (orientation: portrait) and (min-width: 769px) and (max-width: 1280px) {
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 20px;
+  }
+
+  .header-search {
+    grid-column: 1 / -1;
+  }
+
+  .footer-inner {
+    gap: 20px;
+    padding: 24px 0;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 }
 

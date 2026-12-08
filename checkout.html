@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Оформлення замовлення — Рибацюга</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="cart.css">
+    <link rel="stylesheet" href="checkout.css">
+  </head>
+  <body class="checkout-page">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="Рибацюга — головна"><span class="brand-mark"><img src="assets/logo-120.png" width="120" height="120" alt=""></span><span><strong>Рибацюга <span class="demo-badge">Демо</span></strong><small>Каталог виробів для рибалок</small></span></a>
+        <form class="header-search" action="catalog.html">
+          <input name="q" type="search" placeholder="Пошук товару..." aria-label="Пошук товару">
+          <button class="search-button" type="submit">Пошук</button>
+        </form>
+        <nav class="top-nav" aria-label="Основна навігація">
+          <a class="nav-pill" href="catalog.html">Каталог</a>
+          <a class="nav-plain" href="about.html">Про нас</a>
+          <a class="nav-icon" href="login.html"><img src="assets/user.png" alt="">Акаунт</a>
+          <a class="nav-icon" href="cart.html"><img src="assets/cart.png" alt="">Кошик</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container checkout-main">
+      <nav class="breadcrumb" aria-label="Шлях до сторінки"><a href="index.html">Головна</a> / <a href="catalog.html">Каталог</a> / <span aria-current="page">Оформлення</span></nav>
+      <h1 class="page-title">Оформлення замовлення</h1>
+      <p class="page-intro">Демонстраційний режим. Використовуйте вигадані дані. Замовлення й оплата не надсилаються.</p>
+      <noscript><p>Для оформлення демо-замовлення увімкніть JavaScript.</p></noscript>
+
+      <form class="checkout-layout" id="checkout-form" autocomplete="off" hidden>
+        <div class="checkout-fields">
+          <section class="checkout-card surface" aria-labelledby="checkout-contact">
+            <h2 id="checkout-contact">Контактні дані</h2>
+            <div class="checkout-inputs">
+              <label>Ім’я та прізвище
+                <input type="text" required maxlength="100">
+              </label>
+              <label>Телефон
+                <input type="tel" required maxlength="25" placeholder="+380">
+              </label>
+            </div>
+          </section>
+          <section class="checkout-card surface" aria-labelledby="checkout-delivery">
+            <h2 id="checkout-delivery">Доставка</h2>
+            <fieldset class="checkout-options">
+              <legend>Спосіб отримання</legend>
+              <label><input type="radio" name="delivery" value="branch" checked> Нова пошта — відділення</label>
+              <label><input type="radio" name="delivery" value="courier"> Нова пошта — кур’єр</label>
+            </fieldset>
+            <div class="checkout-inputs">
+              <label>Місто
+                <input type="text" required maxlength="100">
+              </label>
+              <label><span data-delivery-label>Номер відділення</span>
+                <input type="text" id="checkout-destination" required maxlength="150">
+              </label>
+            </div>
+          </section>
+          <section class="checkout-card surface" aria-labelledby="checkout-payment">
+            <h2 id="checkout-payment">Оплата</h2>
+            <p class="checkout-payment-copy">При отриманні · демо</p>
+          </section>
+        </div>
+        <section class="checkout-card checkout-summary surface" aria-labelledby="checkout-summary">
+          <h2 id="checkout-summary">Ваше замовлення</h2>
+          <ul class="checkout-items" data-checkout-items></ul>
+          <dl class="checkout-totals" aria-live="polite">
+            <div><dt>Товари</dt><dd data-checkout-subtotal></dd></div>
+            <div><dt>Доставка (демо)</dt><dd data-checkout-shipping></dd></div>
+            <div class="checkout-total"><dt>Разом</dt><dd data-checkout-total></dd></div>
+          </dl>
+          <button class="btn" type="submit">Підтвердити демо-замовлення</button>
+          <a class="checkout-back" href="cart.html">Редагувати кошик</a>
+        </section>
+      </form>
+
+      <section class="checkout-card checkout-result surface" data-checkout-empty hidden aria-labelledby="checkout-empty-title">
+        <h2 id="checkout-empty-title" tabindex="-1">Кошик порожній</h2>
+        <p>Додайте товар із каталогу, щоб перейти до оформлення.</p>
+        <a class="btn" href="catalog.html">Перейти до каталогу</a>
+      </section>
+      <section class="checkout-card checkout-result surface" data-checkout-success hidden aria-labelledby="checkout-success-title">
+        <h2 id="checkout-success-title" tabindex="-1">Демо-замовлення підтверджено <span class="demo-badge">Демо</span></h2>
+        <p data-confirmed-total></p>
+        <p>Дані форми не збережено. Оплату не здійснено.</p>
+        <a class="btn" href="catalog.html">Повернутися до каталогу</a>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div><strong>Риболов</strong><small>Каталог виробів для рибалок · 2026</small></div>
+        <nav class="footer-links" aria-label="Навігація в підвалі">
+          <a href="catalog.html">Каталог</a>
+          <a href="about.html">Про нас</a>
+          <a href="contacts.html">Контакти</a>
+        </nav>
+      </div>
+    </footer>
+    <script src="cart.js"></script>
+    <script src="checkout.js"></script>
+  </body>
+</html>
